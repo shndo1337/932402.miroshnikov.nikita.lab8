@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рецепты и ингредиенты</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Рецепты и ингредиенты</h1>
+    <button id="add-recipe-btn" class="btn primary" type="button">+ Добавить рецепт</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Фильтры</h2>
+      <form id="filter-form">
+        <label>Сложность
+          <select id="filter-difficulty">
+            <option value="">Любая</option>
+            <option value="easy">Лёгкая</option>
+            <option value="medium">Средняя</option>
+            <option value="hard">Сложная</option>
+          </select>
+        </label>
+        <label>Макс. время (мин)
+          <input id="filter-max-time" type="number" min="1" placeholder="45">
+        </label>
+        <div class="row">
+          <button type="submit" class="btn primary">Найти</button>
+          <button type="button" id="reset-btn" class="btn">Сбросить</button>
+        </div>
+      </form>
+      <div class="stats">
+        <p>Рецептов: <strong id="stat-count">0</strong></p>
+        <p>Суммарное время: <strong id="stat-time">0</strong> мин</p>
+      </div>
+    </aside>
+
+    <main>
+      <p id="error-box" class="error hidden" role="alert"></p>
+      <div id="recipes-grid" class="grid"></div>
+    </main>
+  </div>
+
+  <dialog id="recipe-modal">
+    <form id="recipe-form" method="dialog">
+      <h2 id="recipe-modal-title">Новый рецепт</h2>
+      <input type="hidden" id="recipe-id">
+      <label>Название <input id="recipe-name" required></label>
+      <label>Сложность
+        <select id="recipe-difficulty">
+          <option value="easy">Лёгкая</option>
+          <option value="medium">Средняя</option>
+          <option value="hard">Сложная</option>
+        </select>
+      </label>
+      <label>Время (мин) <input id="recipe-time" type="number" min="1" required></label>
+      <label>Шаги (по строке на шаг)
+        <textarea id="recipe-steps" rows="4"></textarea>
+      </label>
+      <p id="recipe-error" class="error hidden"></p>
+      <div class="row end">
+        <button type="button" class="btn" data-close="recipe-modal">Отмена</button>
+        <button type="submit" class="btn primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ing-modal">
+    <form id="ing-form" method="dialog">
+      <h2>Добавить ингредиент</h2>
+      <input type="hidden" id="ing-recipe-id">
+      <label>Название <input id="ing-name" required></label>
+      <label>Количество <input id="ing-qty" type="number" step="any" min="0.01" required></label>
+      <label>Единица <input id="ing-unit" required placeholder="г, шт, мл"></label>
+      <p id="ing-error" class="error hidden"></p>
+      <div class="row end">
+        <button type="button" class="btn" data-close="ing-modal">Отмена</button>
+        <button type="submit" class="btn primary">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

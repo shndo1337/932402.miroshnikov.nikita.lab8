@@ -1,0 +1,17 @@
+erDiagram
+    direction LR
+    recipes ||..o{ ingredients : "содержит"
+    recipes {
+        INTEGER id PK
+        TEXT name
+        TEXT difficulty
+        INTEGER cooking_time
+        TEXT steps
+    }
+    ingredients {
+        INTEGER id PK
+        INTEGER recipe_id FK "ON DELETE CASCADE"
+        TEXT name
+        REAL quantity
+        TEXT unit
+    }
